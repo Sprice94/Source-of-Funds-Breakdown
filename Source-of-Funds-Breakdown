@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Source of Funds Questionnaire</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 30px auto; padding: 20px; background-color: #f9f9f9; color: #333; }
+        .form-card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { border-bottom: 2px solid #003366; padding-bottom: 10px; color: #003366; }
+        h3 { color: #003366; margin-bottom: 15px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input[type="number"], input[type="text"], input[type="date"], select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 16px; font-family: Arial, sans-serif; }
+        textarea { resize: vertical; height: 70px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .balance-banner { padding: 15px; margin-top: 20px; border-radius: 4px; font-weight: bold; text-align: center; font-size: 18px; }
+        .neutral { background-color: #e6f2ff; color: #003366; border: 1px solid #b3d1ff; }
+        .matched { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .over { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .evidence-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px; margin-top: 5px; font-size: 14px; display: none; }
+        .other-funding-block { background: #fdfdfd; border: 1px solid #e2e8f0; padding: 15px; border-radius: 6px; margin-bottom: 15px; }
+        .other-funding-title { font-weight: bold; color: #003366; margin-bottom: 10px; font-size: 15px; border-bottom: 1px dashed #e2e8f0; padding-bottom: 5px; }
+        .client-section { background: #f4f7fa; border: 1px solid #d1dbe5; padding: 20px; border-radius: 6px; margin-top: 20px; }
+        .client-title { font-weight: bold; color: #003366; margin-bottom: 15px; font-size: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .required-star { color: #d9534f; margin-left: 3px; }
+        .btn-submit { display: block; width: 100%; background: #003366; color: white; padding: 12px; border: none; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 25px; }
+        .btn-submit:disabled { background: #cccccc; cursor: not-allowed; }
+        .conditional-specify { display: none; margin-top: 10px; }
+        @media print { .btn-submit { display: none; } body { background: white; margin: 0; padding: 0; } .form-card { box-shadow: none; padding: 0; } .other-funding-block, .client-section { page-break-inside: avoid; } }
+    </style>
+</head>
+<body>
+
+<div class="form-card">
+    <h2>Source of Funds Breakdown</h2>
+    <p>Please enter your purchase price and detail exactly how you are funding the transaction.</p>
+    
+    <div class="form-group">
+        <label for="purchasePrice">Total Purchase Price (£)</label>
+        <input type="number" id="purchasePrice" value="0" oninput="calculateFunds()">
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 25px 0;">
+
+    <div class="grid-2">
+        <div class="form-group">
+            <label for="mortgage">Mortgage Amount (£)</label>
+            <input type="number" id="mortgage" value="0" oninput="calculateFunds()">
+        </div>
+        <div class="form-group">
+            <label for="savings">Personal Savings (£)</label>
+            <input type="number" id="savings" value="0" oninput="calculateFunds()">
+            <div id="evidence-savings" class="evidence-box"></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="gift">Gifted Deposit (£)</label>
+        <input type="number" id="gift" value="0" oninput="calculateFunds()">
+        <div id="evidence-gift" class="evidence-box"></div>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 25px 0;">
+    <h3>Other Funding Sources</h3>
+
+    <!-- Other Funding 1 -->
+    <div class="other-funding-block">
+        <div class="other-funding-title">Other Funding Source 1</div>
+        <div class="grid-2">
+            <div class="form-group" style="margin-bottom:0;">
+                <label>Amount (£)</label>
+                <input type="number" id="otherAmt1" value="0" oninput="calculateFunds()">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+                <label>Source Type</label>
+                <select id="otherType1" onchange="toggleSpecify(1)">
+                    <option value="">-- Select Source --</option>
+                    <option value="Sale of Property">Sale of Property</option>
+                    <option value="Inheritance">Inheritance</option>
+                    <option value="Pension Release">Pension Release</option>
+                    <option value="Remortgage/Equity Release">Remortgage/Equity Release</option>
+                    <option value="Other">Other (Please specify below)</option>
+                </select>
+            </div>
+        </div>
+        <div id="specifyBlock1" class="form-group conditional-specify">
+            <label>Please clarify details of this fund source:</label>
+            <textarea id="otherSpecify1" placeholder="Provide details here..."></textarea>
+        </div>
+    </div>
+
+    <!-- Other Funding 2 -->
+    <div class="other-funding-block">
+        <div class="other-funding-title">Other Funding Source 2</div>
+        <div class="grid-2">
+            <div class="form-group" style="margin-bottom:0;">
+                <label>Amount (£)</label>
+                <input type="number" id="otherAmt2" value="0" oninput="calculateFunds()">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+                <label>Source Type</label>
+                <select id="otherType2" onchange="toggleSpecify(2)">
+                    <option value="">-- Select Source --</option>
+                    <option value="Sale of Property">Sale of Property</option>
+                    <option value="Inheritance">Inheritance</option>
+                    <option value="Pension Release">Pension Release</option>
+                    <option value="Remortgage/Equity Release">Remortgage/Equity Release</option>
+                    <option value="Other">Other (Please specify below)</option>
+                </select>
+            </div>
+        </div>
+        <div id="specifyBlock2" class="form-group conditional-specify">
+            <label>Please clarify details of this fund source:</label>
+            <textarea id="otherSpecify2" placeholder="Provide details here..."></textarea>
+        </div>
+    </div>
+
+    <!-- Other Funding 3 -->
+    <div class="other-funding-block">
+        <div class="other-funding-title">Other Funding Source 3</div>
+        <div class="grid-2">
+            <div class="form-group" style="margin-bottom:0;">
+                <label>Amount (£)</label>
+                <input type="number" id="otherAmt3" value="0" oninput="calculateFunds()">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+                <label>Source Type</label>
+                <select id="otherType3" onchange="toggleSpecify(3)">
+                    <option value="">-- Select Source --</option>
+                    <option value="Sale of Property">Sale of Property</option>
+                    <option value="Inheritance">Inheritance</option>
+                    <option value="Pension Release">Pension Release</option>
+                    <option value="Remortgage/Equity Release">Remortgage/Equity Release</option>
+                    <option value="Other">Other (Please specify below)</option>
+                </select>
+            </div>
+        </div>
+        <div id="specifyBlock3" class="form-group conditional-specify">
+            <label>Please clarify details of this fund source:</label>
+            <textarea id="otherSpecify3" placeholder="Provide details here..."></textarea>
+        </div>
+    </div>
+
+    <div id="balanceBanner" class="balance-banner neutral">
+        Remaining Balance to Account For: £0
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;">
+    <h3>Declaration & Sign-off</h3>
+
+    <!-- Client 1 (Mandatory) -->
+    <div class="client-section">
+        <div class="client-title">Client 1 Details <span style="font-size:12px; color:#666; text-transform:none;">(Primary)</span></div>
+        <div class="grid-2">
+            <div class="form-group" style="margin-bottom:0;">
+                <label for="clientName1">Full Name<span class="required-star">*</span></label>
+                <input type="text" id="clientName1" placeholder="John Doe" oninput="calculateFunds()" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+                <label for="clientDate1">Date<span class="required-star">*</span></label>
+                <input type="date" id="clientDate1" oninput="calculateFunds()" required>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client 2 (Optional) -->
+    <div class="client-section">
+        <div class="client-title">Client 2 Details <span style="font-size:12px; color:#666; text-transform:none;">(Optional Secondary Buyer)</span></div>
+        <div class="grid-2">
+            <div class="form-group" style="margin-bottom:0;">
+                <label for="clientName2">Full Name</label>
+                <input type="text" id="clientName2" placeholder="Jane Doe">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+                <label for="clientDate2">Date</label>
+                <input type="date" id="clientDate2">
+            </div>
+        </div>
+    </div>
+
+    <button id="submitBtn" class="btn-submit" onclick="window.print()" disabled>Print completed form to PDF</button>
+</div>
+
+<script>
+function toggleSpecify(index) {
+    const selectEl = document.getElementById(`otherType${index}`);
+    const specifyBlock = document.getElementById(`specifyBlock${index}`);
+    
+    if (selectEl.value === 'Other') {
+        specifyBlock.style.display = 'block';
+    } else {
+        specifyBlock.style.display = 'none';
+    }
+}
+
+function calculateFunds() {
+    const price = parseFloat(document.getElementById('purchasePrice').value) || 0;
+    const mortgage = parseFloat(document.getElementById('mortgage').value) || 0;
+    const savings = parseFloat(document.getElementById('savings').value) || 0;
+    const gift = parseFloat(document.getElementById('gift').value) || 0;
+    
+    const other1 = parseFloat(document.getElementById('otherAmt1').value) || 0;
+    const other2 = parseFloat(document.getElementById('otherAmt2').value) || 0;
+    const other3 = parseFloat(document.getElementById('otherAmt3').value) || 0;
+
+    const clientName1 = document.getElementById('clientName1').value.trim();
+    const clientDate1 = document.getElementById('clientDate1').value;
+
+    const totalAllocated = mortgage + savings + gift + other1 + other2 + other3;
+    const remaining = price - totalAllocated;
+
+    const banner = document.getElementById('balanceBanner');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // Handle Evidence Boxes
+    const savingsBox = document.getElementById('evidence-savings');
+    if (savings > 0) {
+        savingsBox.style.display = 'block';
+        savingsBox.innerHTML = `<strong>Required Evidence:</strong> Please provide 3 months of bank statements showing the accumulation of this £${savings.toLocaleString()}.`;
+    } else { savingsBox.style.display = 'none'; }
+
+    const giftBox = document.getElementById('evidence-gift');
+    if (gift > 0) {
+        giftBox.style.display = 'block';
+        giftBox.innerHTML = `<strong>Required Evidence:</strong> The donor must provide a signed letter and ID verifying this £${gift.toLocaleString()}.`;
+    } else { giftBox.style.display = 'none'; }
+
+    // Check mandatory details validation
+    const primaryClientValid = clientName1 !== "" && clientDate1 !== "";
+
+    // Handle Balance Calculation Math and Submission Validation
+    if (price === 0 && totalAllocated === 0) {
+        banner.className = "balance-banner neutral";
+        banner.innerHTML = "Enter your purchase price to begin.";
+        submitBtn.disabled = true;
+    } else if (remaining > 0) {
+        banner.className = "balance-banner neutral";
+        banner.innerHTML = `Shortfall: You still need to account for £${remaining.toLocaleString()}`;
+        submitBtn.disabled = true;
+    } else if (remaining === 0) {
+        if (primaryClientValid) {
+            banner.className = "balance-banner matched";
+            banner.innerHTML = "✓ Figures Match & Client Details Complete! Ready to export.";
+            submitBtn.disabled = false;
+        } else {
+            banner.className = "balance-banner neutral";
+            banner.innerHTML = "✓ Figures match perfectly. Please complete Client 1 Name and Date to print.";
+            submitBtn.disabled = true;
+        }
+    } else {
+        banner.className = "balance-banner over";
+        banner.innerHTML = `Error: Allocated funds exceed purchase price by £${Math.abs(remaining).toLocaleString()}`;
+        submitBtn.disabled = true;
+    }
+}
+</script>
+
+</body>
+</html>
